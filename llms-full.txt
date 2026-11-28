@@ -1,0 +1,34 @@
+# Josh McCoy · Tradesman turned builder
+
+> Builder in the Coastal Bend, South Texas. I make bots, automations and tools that do real work.
+
+## Homepage
+
+Source: [https://joshmccoy.dev/](https://joshmccoy.dev/)
+
+I'm Josh McCoy. I spent years building with my hands. Now I build software the same way: look at the job first, make the smallest thing that works, and keep it running. I make bots, automations and tools that do real work.
+
+The bot team has one job each: Chief (chief of staff), Clock (calendar), Forge (engineering), Echo (editing), Scout (research), Ledger (money), Mailroom (inbox), Coach (training), Sleuth (fact-checks), Canvas (design), Archive (notes), and Hermes (outreach). The shared notebook is an Obsidian vault. Drafts wait. Nothing sends, posts or spends until Josh says yes.
+
+Selected work includes the bot team, a passive three-column LifeDash HUD for a TV next to the desk, and the 7:15 weekday morning brief that pulls the calendar, inbox highlights, open loops and bot status into one daily note before the day starts. OwnerMathSheets is described as coming soon and not public yet.
+
+The homepage describes j0sh.wtf as “AI tools, minus the hype. What actually works, and how to use it.” It says the site is hosted on Cloudflare. It describes Dad Can't Draw as a company Josh built and sold; it is no longer running.
+
+Josh's stated approach is to look at the job first, build the smallest thing that works, and keep a human on the switch. The page lists TypeScript, Next.js, React, Tailwind, Python, Cloudflare, AI agents, Obsidian, and Excel / Sheets among the tools used.
+
+## Log
+
+Source: [https://joshmccoy.dev/log/](https://joshmccoy.dev/log/)
+
+Notes on the work. Dated notes only. If a date is not on the page, it is not a claim. The log currently lists “Each job has one owner,” dated October 26, 2026.
+
+## Each job has one owner
+
+Source: [https://joshmccoy.dev/log/one-job-each/](https://joshmccoy.dev/log/one-job-each/)
+
+On October 26, 2026, older assistant names were retired and the jobs that stayed were renamed. Each one has a single owner. The crew and the job each one holds are listed on the homepage. The longer write-up is the case study on j0sh.wtf.
+
+## Related sites
+
+- [j0sh.wtf](https://j0sh.wtf): AI tools, minus the hype. What actually works, and how to use it.
+- [McCoy Built](https://mccoybuilt.com): Linked from Josh's homepage as McCoy Built, an AI consultancy.

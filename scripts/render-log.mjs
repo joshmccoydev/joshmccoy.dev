@@ -198,7 +198,13 @@ ${paragraphs}
 }
 
 export function renderSitemap(entries) {
-  const urls = ['/', '/log/', ...entries.map((entry) => `/log/${entry.slug}/`)];
+  const urls = [
+    '/',
+    '/log/',
+    ...entries.map((entry) => `/log/${entry.slug}/`),
+    '/llms.txt',
+    '/llms-full.txt',
+  ];
   const body = urls
     .map((url) => `  <url><loc>${SITE}${url}</loc></url>`)
     .join('\n');
