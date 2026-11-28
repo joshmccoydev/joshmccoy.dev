@@ -238,6 +238,8 @@ test('planSync selects public files from the real repository', () => {
     'favicon.svg',
     'site.webmanifest',
     'sitemap.xml',
+    'llms.txt',
+    'llms-full.txt',
   ]) {
     assert.ok(
       plannedFiles.includes(requiredPath),

@@ -17,6 +17,8 @@ const EXCLUDED_DIRECTORIES = new Set([
 const ROOT_FILE_NAMES = new Set([
   '_headers',
   '_redirects',
+  'llms-full.txt',
+  'llms.txt',
   'robots.txt',
   'site.webmanifest',
   'sitemap.xml',
