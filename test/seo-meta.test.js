@@ -64,13 +64,16 @@ test('homepage metadata and structured data meet SEO requirements', () => {
 
 test('sitemap and robots directives remain correct', () => {
   const sitemap = read('sitemap.xml');
-  assert.doesNotMatch(sitemap, /<lastmod\b/i);
-  assert.doesNotMatch(sitemap, /case-studies\//i);
+  assert.match(
+    sitemap,
+    /<url><loc>https:\/\/joshmccoy\.dev\/case-studies\/bot-team\/<\/loc><lastmod>2026-12-14<\/lastmod><\/url>/,
+  );
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/joshmccoy\.dev\/<\/loc><lastmod>/i);
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/joshmccoy\.dev\/sitemap\.xml$/m);
 });
 
-test('bot-team case study remains noindex and canonicalized to j0sh.wtf', () => {
+test('bot-team case study is indexable and canonicalized locally', () => {
   const html = read('case-studies/bot-team/index.html');
-  assert.match(html, /<meta\s+name="robots"\s+content="[^\"]*noindex/i);
-  assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/j0sh\.wtf\/case-studies\/bot-team\/"/i);
+  assert.doesNotMatch(html, /<meta\s+name="robots"\s+content="[^"]*noindex/i);
+  assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/joshmccoy\.dev\/case-studies\/bot-team\/"/i);
 });

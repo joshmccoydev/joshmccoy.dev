@@ -186,7 +186,7 @@ ${items}
       <div class="prose">
 ${paragraphs}
       </div>
-      <a class="text-link back" href="https://j0sh.wtf/case-studies/bot-team/">Read the case study</a>
+      <a class="text-link back" href="/case-studies/bot-team/">Read the case study</a>
       <a class="text-link back" href="/log/">All notes</a>
     </div>
   </article>`,
@@ -197,10 +197,15 @@ ${paragraphs}
   return pages;
 }
 
+const CASE_STUDY = { url: '/case-studies/bot-team/', lastmod: '2026-12-14' };
+
 export function renderSitemap(entries) {
-  const urls = ['/', '/log/', ...entries.map((entry) => `/log/${entry.slug}/`)];
+  const urls = [
+    ...['/', '/log/', ...entries.map((entry) => `/log/${entry.slug}/`)].map((url) => ({ url })),
+    CASE_STUDY,
+  ];
   const body = urls
-    .map((url) => `  <url><loc>${SITE}${url}</loc></url>`)
+    .map(({ url, lastmod }) => `  <url><loc>${SITE}${url}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

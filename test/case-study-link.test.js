@@ -2,12 +2,13 @@
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 
-const repoRoot = `${__dirname}/..`;
-const redirectsPath = `${repoRoot}/_redirects`;
-const homepagePath = `${repoRoot}/index.html`;
-const target = 'https://j0sh.wtf/case-studies/bot-team/';
+const repoRoot = path.resolve(__dirname, '..');
+const redirectsPath = path.join(repoRoot, '_redirects');
+const homepagePath = path.join(repoRoot, 'index.html');
+const j0shTarget = 'https://j0sh.wtf/case-studies/bot-team/';
 
 function readFile(filePath) {
   assert.ok(fs.existsSync(filePath), `Expected ${filePath} to exist`);
@@ -33,46 +34,36 @@ function findAnchors(html) {
   }));
 }
 
-test('root redirects map both case study paths to j0sh.wtf with status 301', () => {
+test('the case study path no longer redirects to j0sh.wtf', () => {
   const rules = readFile(redirectsPath)
     .split(/\r?\n/)
     .map((line) => line.trim().split(/\s+/))
     .filter((parts) => parts.length >= 3 && !parts[0].startsWith('#'));
 
-  for (const source of ['/case-studies/bot-team/', '/case-studies/bot-team']) {
-    assert.ok(
-      rules.some(
-        ([ruleSource, ruleTarget, status]) =>
-          ruleSource === source && ruleTarget === target && status === '301',
-      ),
-      `Expected ${source} to redirect to ${target} with status 301`,
-    );
-  }
+  assert.ok(
+    !rules.some(([, ruleTarget]) => ruleTarget === j0shTarget),
+    `Expected no redirect to ${j0shTarget}`,
+  );
 });
 
-test('homepage links to the j0sh.wtf case study with the required text', () => {
+test('homepage links to the local case study with the required text', () => {
   const anchors = findAnchors(readFile(homepagePath));
 
   assert.ok(
     anchors.some(
       (anchor) =>
-        anchor.href === target && anchor.text === 'how i run my work',
+        anchor.href === '/case-studies/bot-team/' &&
+        anchor.text === 'how i run my work',
     ),
-    `Expected an anchor to ${target} with text "how i run my work"`,
+    'Expected an anchor to /case-studies/bot-team/ with text "how i run my work"',
   );
 });
 
-test('homepage does not use the relative or old case study hrefs', () => {
+test('homepage no longer links to the j0sh.wtf case study', () => {
   const hrefs = findAnchors(readFile(homepagePath)).map((anchor) => anchor.href);
-  const forbiddenHrefs = [
-    '/case-studies/bot-team/',
-    'https://joshmccoy.dev/case-studies/bot-team/',
-  ];
 
-  for (const href of forbiddenHrefs) {
-    assert.ok(
-      !hrefs.includes(href),
-      `Expected homepage anchors not to include ${href}`,
-    );
-  }
+  assert.ok(
+    !hrefs.includes(j0shTarget),
+    `Expected homepage anchors not to include ${j0shTarget}`,
+  );
 });
