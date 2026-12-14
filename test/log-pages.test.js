@@ -42,11 +42,11 @@ test('generated log pages and sitemap match data/log.json', () => {
   assert.match(pages[0], /October 26, 2026/);
   assert.match(pages[0], /href="\/log\/one-job-each\/"/);
   assert.match(pages[1], /older assistant names were retired/);
-  assert.match(pages[1], /https:\/\/j0sh\.wtf\/case-studies\/bot-team\//);
+  assert.match(pages[1], /href="\/case-studies\/bot-team\/"/);
   assert.match(pages[2], /<loc>https:\/\/joshmccoy\.dev\/log\/<\/loc>/);
   assert.match(pages[2], /<loc>https:\/\/joshmccoy\.dev\/log\/one-job-each\/<\/loc>/);
-  assert.doesNotMatch(pages[2], /<lastmod\b/i);
-  assert.doesNotMatch(pages[2], /case-studies\//i);
+  assert.match(pages[2], /<loc>https:\/\/joshmccoy\.dev\/case-studies\/bot-team\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.doesNotMatch(pages[2], /<loc>https:\/\/joshmccoy\.dev\/log\/[^<]*<\/loc><lastmod/i);
 
   for (const html of pages.slice(0, 2)) {
     assert.equal([...html.matchAll(/<h1\b/gi)].length, 1);
