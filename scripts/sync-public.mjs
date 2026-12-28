@@ -8,7 +8,14 @@ const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
-const PUBLIC_DIRECTORIES = new Set(['case-studies', 'fonts', 'img', 'log']);
+const PUBLIC_DIRECTORIES = new Set([
+  'case-studies',
+  'daymarker',
+  'fonts',
+  'img',
+  'log',
+  'shift-ledger',
+]);
 const EXCLUDED_DIRECTORIES = new Set([
   'node_modules',
   'scripts',
