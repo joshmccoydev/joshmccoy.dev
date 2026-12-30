@@ -1,0 +1,17 @@
+# Josh McCoy · Tradesman turned builder
+
+> Builder in the Coastal Bend, South Texas. I make bots, automations and tools that do real work.
+
+## About
+
+- [Homepage](https://joshmccoy.dev/): Josh McCoy builds software by looking at the job first, making the smallest thing that works, and keeping it running. Nothing sends, posts or spends until Josh says yes.
+- [McCoy Built](https://mccoybuilt.com): Linked from the homepage as Josh's AI consultancy.
+
+## Work and notes
+
+- [Log](https://joshmccoy.dev/log/): Dated notes on the work. Currently includes “Each job has one owner,” dated October 26, 2026.
+- [Each job has one owner](https://joshmccoy.dev/log/one-job-each/): A note about retiring older assistant names and giving each retained job a single owner.
+
+## Elsewhere
+
+- [j0sh.wtf](https://j0sh.wtf): AI tools, minus the hype. What actually works, and how to use it.
