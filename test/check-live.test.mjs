@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkClean, checkHomeMeta, checkRedirect, checkSitemap, runChecks } from '../scripts/check-live.mjs';
+import { checkCaseStudy, checkClean, checkHomeMeta, checkSitemap, runChecks } from '../scripts/check-live.mjs';
 
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -23,18 +23,18 @@ test('checkClean rejects phone numbers and WoW mentions', () => {
   assert.equal(checkClean('<p>plain copy</p>'), true);
 });
 
-test('checkSitemap and checkRedirect are exact', () => {
+test('checkSitemap and checkCaseStudy are exact', () => {
   assert.equal(checkSitemap('<url><loc>https://joshmccoy.dev/</loc><lastmod>2026-11-19</lastmod></url>'), true);
   assert.equal(checkSitemap('<urlset></urlset>'), false);
-  assert.equal(checkRedirect(301, 'https://j0sh.wtf/case-studies/bot-team/'), true);
-  assert.equal(checkRedirect(302, 'https://j0sh.wtf/case-studies/bot-team/'), false);
+  assert.equal(checkCaseStudy(200, '<link rel="canonical" href="https://joshmccoy.dev/case-studies/bot-team/">'), true);
+  assert.equal(checkCaseStudy(301, ''), false);
 });
 
 test('runChecks uses injected fetch and prints one line per check', async () => {
   const responses = [
     { status: 200, text: async () => home },
     { status: 200, text: async () => '<urlset><url><loc>https://joshmccoy.dev/</loc></url></urlset>' },
-    { status: 301, headers: new Headers({ location: 'https://j0sh.wtf/case-studies/bot-team/' }) },
+    { status: 200, text: async () => '<link rel="canonical" href="https://joshmccoy.dev/case-studies/bot-team/">' },
   ];
   const calls = [];
   const lines = [];
@@ -46,7 +46,7 @@ test('runChecks uses injected fetch and prints one line per check', async () => 
     console.log = originalLog;
   }
   assert.equal(calls.length, 3);
-  assert.equal(calls[2][1].redirect, 'manual');
+  assert.equal(calls[2][0].pathname, '/case-studies/bot-team/');
   assert.equal(lines.length, 5);
   assert.ok(lines.every((line) => line.startsWith('PASS')), lines.join('\n'));
 });

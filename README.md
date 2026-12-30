@@ -13,4 +13,4 @@ After a deploy, check the live site with `node scripts/check-live.mjs`. It print
 - the SEO and social tags and JSON-LD are present
 - there is no phone number or WoW mention
 - the sitemap lists the homepage
-- `/case-studies/bot-team/` redirects 301 to j0sh.wtf
+- `/case-studies/bot-team/` is served locally with a joshmccoy.dev canonical

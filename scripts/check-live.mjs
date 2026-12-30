@@ -35,8 +35,11 @@ export function checkSitemap(xml) {
   return /<loc>https:\/\/joshmccoy\.dev\/<\/loc>/.test(xml);
 }
 
-export function checkRedirect(status, location) {
-  return status === 301 && location === 'https://j0sh.wtf/case-studies/bot-team/';
+export function checkCaseStudy(status, html) {
+  return (
+    status === 200 &&
+    /<link rel="canonical" href="https:\/\/joshmccoy\.dev\/case-studies\/bot-team\/">/.test(html)
+  );
 }
 
 export async function runChecks(baseUrl = 'https://joshmccoy.dev/', fetchImpl = fetch) {
@@ -54,8 +57,9 @@ export async function runChecks(baseUrl = 'https://joshmccoy.dev/', fetchImpl = 
   const sitemap = await fetchImpl(new URL('/sitemap.xml', base));
   report(sitemap.status === 200 && checkSitemap(await sitemap.text()), `sitemap lists the homepage (HTTP ${sitemap.status})`);
 
-  const redirect = await fetchImpl(new URL('/case-studies/bot-team/', base), { redirect: 'manual' });
-  report(checkRedirect(redirect.status, redirect.headers.get('location')), `bot-team 301 to j0sh.wtf (HTTP ${redirect.status})`);
+  const caseStudy = await fetchImpl(new URL('/case-studies/bot-team/', base));
+  const caseStudyHtml = caseStudy.status === 200 ? await caseStudy.text() : '';
+  report(checkCaseStudy(caseStudy.status, caseStudyHtml), `bot-team case study served locally (HTTP ${caseStudy.status})`);
   return ok;
 }
 
