@@ -1,5 +1,12 @@
 'use strict';
 
+// Scratch folder for temp files (no system temp dirs; rule of 2027-01-01).
+function __projWork() {
+  const dir = require("node:path").join(__dirname, "../work");
+  require("node:fs").mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -23,12 +30,12 @@ test('apply refuses to publish without a destination', () => {
 });
 
 test('apply copies to --dest and to JMD_PUBLIC_DEST', () => {
-  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'jmd-dest-'));
+  const dest = fs.mkdtempSync(path.join(__projWork(), 'jmd-dest-'));
   const fromFlag = run(['--apply', '--dest', dest]);
   assert.equal(fromFlag.status, 0, fromFlag.stderr);
   assert.ok(fs.existsSync(path.join(dest, 'index.html')));
 
-  const envDest = fs.mkdtempSync(path.join(os.tmpdir(), 'jmd-env-dest-'));
+  const envDest = fs.mkdtempSync(path.join(__projWork(), 'jmd-env-dest-'));
   const fromEnv = run(['--apply'], { JMD_PUBLIC_DEST: envDest });
   assert.equal(fromEnv.status, 0, fromEnv.stderr);
   assert.ok(fs.existsSync(path.join(envDest, 'index.html')));

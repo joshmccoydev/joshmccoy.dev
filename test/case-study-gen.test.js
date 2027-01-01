@@ -1,5 +1,12 @@
 'use strict';
 
+// Scratch folder for temp files (no system temp dirs; rule of 2027-01-01).
+function __projWork() {
+  const dir = require("node:path").join(__dirname, "../work");
+  require("node:fs").mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -21,7 +28,7 @@ const FIXTURE_IMAGE_BASES = [
 ];
 
 function makeTempRoot(label) {
-  return fs.mkdtempSync(path.join(os.tmpdir(), `case-study-gen-${label}-`));
+  return fs.mkdtempSync(path.join(__projWork(), `case-study-gen-${label}-`));
 }
 
 function runGenerator(args) {
