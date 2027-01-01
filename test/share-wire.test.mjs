@@ -6,6 +6,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cardsFromPages, slugFor } from '../scripts/share-cards.mjs';
 import { planSync, syncPublic } from '../scripts/sync-public.mjs';
+import * as __pw_path from "node:path";
+import * as __pw_fs from "node:fs";
+import { fileURLToPath as __pw_fileURLToPath } from "node:url";
+// Scratch folder for temp files (no system temp dirs; rule of 2027-01-01).
+function __projWork() {
+  const dir = __pw_path.join(__pw_path.dirname(__pw_fileURLToPath(import.meta.url)), "../work");
+  __pw_fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
 const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -42,7 +51,7 @@ const RULE_BASED_FILES = [
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 
 function makeFixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'share-wire-'));
+  const root = fs.mkdtempSync(path.join(__projWork(), 'share-wire-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   return root;
 }

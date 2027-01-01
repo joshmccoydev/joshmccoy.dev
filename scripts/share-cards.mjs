@@ -6,6 +6,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as __pw_path from "node:path";
+import * as __pw_fs from "node:fs";
+import { fileURLToPath as __pw_fileURLToPath } from "node:url";
+// Scratch folder for temp files (no system temp dirs; rule of 2027-01-01).
+function __projWork() {
+  const dir = __pw_path.join(__pw_path.dirname(__pw_fileURLToPath(import.meta.url)), "../work");
+  __pw_fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
 export const SITE = 'joshmccoy.dev';
 
@@ -403,7 +412,7 @@ export async function renderCards(
   fs.mkdirSync(absoluteOutDir, { recursive: true });
 
   const manifest = readManifest(manifestPath);
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'share-cards-'));
+  const tempDir = fs.mkdtempSync(path.join(__projWork(), 'share-cards-'));
 
   try {
     for (const card of cards) {

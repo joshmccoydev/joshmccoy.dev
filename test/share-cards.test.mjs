@@ -11,9 +11,18 @@ import {
   cacheKey,
   renderCards,
 } from '../scripts/share-cards.mjs';
+import * as __pw_path from "node:path";
+import * as __pw_fs from "node:fs";
+import { fileURLToPath as __pw_fileURLToPath } from "node:url";
+// Scratch folder for temp files (no system temp dirs; rule of 2027-01-01).
+function __projWork() {
+  const dir = __pw_path.join(__pw_path.dirname(__pw_fileURLToPath(import.meta.url)), "../work");
+  __pw_fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
 function makeFixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'share-cards-'));
+  const root = fs.mkdtempSync(path.join(__projWork(), 'share-cards-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   return root;
 }
